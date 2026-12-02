@@ -52,7 +52,7 @@
 
 
 
-@media (max-width: 599px){
+@media (max-width: 699px){
   #app{
     font-size: 4em;
   }
@@ -91,7 +91,7 @@ width:100%;
 
 
 
-@media (max-width: 1200px) and (min-width: 600px){
+@media (max-width: 1099px) and (min-width: 700px){
 
 
   #app{
