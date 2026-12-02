@@ -2,6 +2,12 @@
   box-sizing: border-box;
 }
 
+/* No page margin, so the 100%-wide rows and the 100vh-tall app fit the
+   window exactly instead of scrolling a few pixels both ways */
+body {
+  margin: 0;
+}
+
 #app {
   font-size: 5em;
   text-align: center;
@@ -13,7 +19,7 @@
 #header {
   background-color: #f3ca40;
   height: 20vh;
-  width: 100vw;
+  width: 100%;
 }
 
 #middle {
@@ -21,7 +27,7 @@
   justify-content: space-around;
   align-items: stretch;
   height: 60vh;
-  width: 100vw;
+  width: 100%;
 }
 
 #main {
@@ -35,96 +41,84 @@
 }
 
 #articles {
-  width: 60vw;
+  width: 75%; /* of #main, which is 80% wide: 60% of the page */
   background-color: #6a8d92;
 }
 
 #ads {
-  width: 20vw;
+  width: 25%; /* 20% of the page */
   background-color: #f2a541;
 }
 
 #footer {
   height: 20vh;
-  width: 100vw;
+  width: 100%;
   background-color: #f08a4b;
 }
 
-
-
-@media (max-width: 599px){
-  #app{
+/* ----- Tablet and mobile: below 1100px -----
+   The nav becomes a bar under the header, and articles and ads share
+   the row below it (assets/tablet.png). */
+@media (max-width: 1099px) {
+  #app {
     font-size: 4em;
   }
-  #header{
-    width:100%;
+
+  #middle {
+    flex-direction: column;
+    height: 50%;
   }
-#middle{
-flex-direction: column;
-width:100%;
 
-}
-#main{
-  flex-direction: column;
-  width:100%;
-  height:100%;
-  
-}
-#nav{
-  width:100%;
-}
-#articles{
-  height:70%;
-  width:100%;
-}
-#ads{
-  height:40%;
-  width:100%
-}
-#footer{
-  width:100%;
-}
-
-}
-
-
-
-
-
-@media (max-width: 1200px) and (min-width: 600px){
-
-
-  #app{
-    font-size: 4em;
+  #nav {
+    width: 100%;
+    height: 20%;
   }
-  #header{
-    width:100%;
+
+  #main {
+    width: 100%;
+    height: 80%;
   }
-#middle{
-flex-direction:column;
-width:100%;
-height:50%;
-}
-#main{
-  flex-direction: row;
-  width:100%;
-  height:80%;
-}
-#nav{
-  width:100%;
-  height:20%;
-}
-#articles{
-  height:100%;
-  width:100%;
-}
-#ads{
-  width:100%
-}
-#footer{
-  width:100%;
-  height:30%;
+
+  #articles,
+  #ads {
+    width: 50%;
+  }
+
+  #footer {
+    height: 30%;
+  }
 }
 
+/* ----- Mobile: below 700px -----
+   Everything in one column (assets/mobile.png). Comes after the tablet
+   rules so it overrides them on small screens. */
+@media (max-width: 699px) {
+  #middle {
+    height: 60vh;
+  }
 
+  #nav {
+    height: auto; /* just tall enough for its text */
+  }
+
+  #main {
+    flex-direction: column;
+    flex: 1; /* the rest of the middle */
+    height: auto;
+  }
+
+  /* Articles get about two thirds of the space, ads one third */
+  #articles {
+    width: 100%;
+    flex: 7;
+  }
+
+  #ads {
+    width: 100%;
+    flex: 4;
+  }
+
+  #footer {
+    height: 20vh;
+  }
 }
