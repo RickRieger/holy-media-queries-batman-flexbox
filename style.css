@@ -2,6 +2,12 @@
   box-sizing: border-box;
 }
 
+/* No page margin, so the 100%-wide rows and the 100vh-tall app fit the
+   window exactly instead of scrolling a few pixels both ways */
+body {
+  margin: 0;
+}
+
 #app {
   font-size: 5em;
   text-align: center;
@@ -13,7 +19,7 @@
 #header {
   background-color: #f3ca40;
   height: 20vh;
-  width: 100vw;
+  width: 100%;
 }
 
 #middle {
@@ -21,7 +27,7 @@
   justify-content: space-around;
   align-items: stretch;
   height: 60vh;
-  width: 100vw;
+  width: 100%;
 }
 
 #main {
@@ -35,18 +41,18 @@
 }
 
 #articles {
-  width: 60vw;
+  width: 75%; /* of #main, which is 80% wide: 60% of the page */
   background-color: #6a8d92;
 }
 
 #ads {
-  width: 20vw;
+  width: 25%; /* 20% of the page */
   background-color: #f2a541;
 }
 
 #footer {
   height: 20vh;
-  width: 100vw;
+  width: 100%;
   background-color: #f08a4b;
 }
 
